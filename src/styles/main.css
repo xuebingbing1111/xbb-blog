@@ -12,6 +12,19 @@
     .card-shadow {
         @apply drop-shadow-[0_2px_4px_rgba(0,0,0,0.005)]
     }
+    /* 透明导航栏叠在横幅上时，文字改成白色并加深色描边，深浅图片上都能看清 */
+    .nav-on-banner .btn-plain {
+        @apply text-white/90 hover:text-white dark:text-white/90 dark:hover:text-white;
+        text-shadow: 0 0 4px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.65);
+    }
+    .nav-on-banner .btn-plain .text-black\/\[0.2\],
+    .nav-on-banner .btn-plain .dark\:text-white\/\[0.2\] {
+        color: rgba(255,255,255,0.6);
+    }
+    .nav-on-banner .nav-on-banner-title {
+        @apply text-white;
+        text-shadow: 0 0 4px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.65);
+    }
     .expand-animation {
         @apply relative before:ease-out before:transition active:bg-none hover:before:bg-[var(--btn-plain-bg-hover)] active:before:bg-[var(--btn-plain-bg-active)] z-0
         before:absolute before:rounded-[inherit] before:inset-0 before:scale-[0.85] hover:before:scale-100 before:-z-10

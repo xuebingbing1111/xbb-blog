@@ -4,6 +4,7 @@ published: 2026-12-14
 description: 复盘 AI Office Agent 全栈办公智能体项目：Deep Agents 的规划与子 Agent 委派、三层文件后端、人工审批中断，以及前后端的工程实现。
 tags: [Agent, Deep Agents, LangGraph, FastAPI, Vue]
 category: 项目复盘
+image: /images/covers/ai-office-agent.jpg
 ---
 
 这是过去半年里我投入最多的一个项目。这篇文章记录它的整体设计、几个关键实现，以及我从中得到的经验。
@@ -30,7 +31,7 @@ category: 项目复盘
 
 ### 2. 按任务复杂度委派子 Agent
 
-主 Agent 根据任务类型，把工作委派给六个专门的子 Agent：数据分析、文档、PDF、PPI、会议审查、研究。
+主 Agent 根据任务类型，把工作委派给六个专门的子 Agent：数据分析、文档、PDF、PPT、会议审查、研究。
 
 委派时做了两件事：
 

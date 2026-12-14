@@ -78,6 +78,13 @@ export type NavBarLink = {
 	name: string;
 	url: string;
 	external?: boolean;
+	/** 下拉子菜单（桌面端鼠标悬停展开；移动端菜单里只显示主链接） */
+	children?: {
+		name: string;
+		url: string;
+		/** 显示在名称下方的灰色小字说明 */
+		desc?: string;
+	}[];
 };
 
 export type NavBarConfig = {
@@ -87,6 +94,8 @@ export type NavBarConfig = {
 export type ProfileConfig = {
 	avatar?: string;
 	name: string;
+	/** 昵称下方的一行身份说明，例如「学生 · 河南 郑州」 */
+	status?: string;
 	bio?: string;
 	links: {
 		name: string;

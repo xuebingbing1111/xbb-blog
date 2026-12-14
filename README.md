@@ -30,7 +30,8 @@ draft: false
 ```
 
 - `draft: true` 的文章不会显示。
-- 封面图放在文章同目录下，在 frontmatter 里写 `image: ./cover.jpg`。
+- 封面图有两种写法：放在文章同目录下写 `image: ./cover.jpg`（文章需放在同名文件夹里，如 `hello-world/index.md`）；或把图片放进 `public/images/covers/`，写 `image: /images/covers/hello-world.jpg`。现有的文章都用后一种，封面建议裁成 16:9（1280×720）。
+- 正文里可以用提示块：`:::note[标题]` … `:::`，也可以是 `:::warning[标题]`；插入 GitHub 仓库卡片用 `::github{repo="用户名/仓库名"}`。
 
 ## 改站点信息
 
@@ -41,10 +42,13 @@ draft: false
 | 站点名称、副标题 | `siteConfig.title` / `siteConfig.subtitle` |
 | 主题色 | `siteConfig.themeColor.hue`（0-360；可先在网页右上角调色，记下数值再填这里） |
 | 首页横幅 | `siteConfig.banner.slides`（轮播图片数组，图片放在 `src/assets/images/banner/`，建议裁成 3:1）、`siteConfig.banner.interval`（切换间隔，毫秒） |
-| 头像 | `profileConfig.avatar`，建议用正方形图片 |
+| 头像 | `profileConfig.avatar`，建议用正方形图片。换头像后建议改个文件名，否则浏览器可能继续显示旧图 |
+| 站点图标 | `siteConfig.favicon`，图片在 `public/favicon/` 下（由头像裁成 32/128/180/192 像素） |
+| 404 页面 | `src/pages/404.astro`，插图是 `src/assets/images/404.jpg` |
 | 微信二维码 | 点击微信图标弹出二维码，替换 `src/assets/images/wechat-qr.png` 即可 |
-| 昵称、简介 | `profileConfig.name` / `profileConfig.bio` |
-| 导航栏 | `navBarConfig.links` |
+| 昵称、身份说明行、简介 | `profileConfig.name` / `profileConfig.status`（昵称下方的小字）/ `profileConfig.bio` |
+| 导航栏 | `navBarConfig.links`；带 `children` 的项会显示为下拉菜单（如「开源项目」） |
+| 项目展示页 | `src/data/projects.ts`，增删项目改这个数组即可 |
 | 备案号 | `siteConfig.icp` |
 | 评论（Waline） | `siteConfig.comments.serverURL` |
 | 访问统计（Umami） | `siteConfig.analytics` |

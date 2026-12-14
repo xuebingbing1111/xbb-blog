@@ -4,6 +4,7 @@ published: 2026-12-14
 description: 博客正式开张。聊聊为什么决定开始写博客，以及用 Astro + Fuwari 搭建这个站点的过程和踩过的坑。
 tags: [随笔, 博客]
 category: 随笔
+image: /images/covers/hello-world.jpg
 ---
 
 博客正式开张了。第一篇文章，写一下为什么做这件事，以及这个站是怎么搭起来的。

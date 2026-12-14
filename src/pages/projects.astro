@@ -1,0 +1,72 @@
+---
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { projects } from "../data/projects";
+import { url } from "../utils/url-utils";
+---
+<MainGridLayout title="项目" description="我做过的项目：AI Agent、RAG、Web 全栈">
+    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+        <div class="card-base z-10 px-6 md:px-9 py-6 relative w-full">
+            <h1 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 transition">项目</h1>
+            <div class="h-1 w-8 bg-[var(--primary)] rounded-full my-4 transition"></div>
+            <p class="text-neutral-500 dark:text-neutral-400 mb-6 transition">
+                下面是这半年里做完、并且能跑起来的项目。每个项目都尽量写了复盘文章，点「复盘文章」可以看实现细节和踩过的坑。
+            </p>
+
+            <div class="grid grid-cols-1 2xl:grid-cols-2 gap-4">
+                {projects.map(p => (
+                    <div class="card-base card-shadow p-5 flex flex-col transition hover:drop-shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h2 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 transition">{p.name}</h2>
+                                <div class="text-sm text-neutral-500 dark:text-neutral-400 mt-1 transition">{p.tagline}</div>
+                            </div>
+                            <div class="shrink-0 text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-1 mt-1 transition">
+                                <Icon name="material-symbols:calendar-month-outline-rounded" class="text-[1rem]"></Icon>
+                                {p.date}
+                            </div>
+                        </div>
+
+                        <ul class="mt-3 space-y-1.5 text-sm text-neutral-700 dark:text-neutral-300 transition">
+                            {p.highlights.map(h => (
+                                <li class="flex gap-2">
+                                    <Icon name="material-symbols:check-small-rounded" class="text-[1.1rem] shrink-0 mt-0.5 text-[var(--primary)]"></Icon>
+                                    <span>{h}</span>
+                                </li>
+                            ))}
+                        </ul>
+
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            {p.stack.map(s => (
+                                <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--btn-plain-bg-hover)] text-neutral-600 dark:text-neutral-300 transition">{s}</span>
+                            ))}
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 mt-auto pt-4">
+                            <div class="flex gap-1.5">
+                                {p.tags.map(t => (
+                                    <span class="text-xs px-2 py-0.5 rounded-full text-[var(--primary)] bg-[oklch(0.95_0.04_var(--hue))] dark:bg-[oklch(0.3_0.04_var(--hue))] transition">{t}</span>
+                                ))}
+                            </div>
+                            <div class="flex gap-2">
+                                {p.post && (
+                                    <a href={url(p.post)} class="btn-regular rounded-lg text-sm px-3 py-1.5 font-bold active:scale-95">复盘文章</a>
+                                )}
+                                {p.repo ? (
+                                    <a href={p.repo} target="_blank" class="btn-plain rounded-lg text-sm px-3 py-1.5 font-bold active:scale-95">
+                                        <span class="flex items-center gap-1">
+                                            <Icon name="fa6-brands:github" class="text-[1rem]"></Icon>
+                                            GitHub
+                                        </span>
+                                    </a>
+                                ) : (
+                                    <span class="text-xs text-neutral-400 dark:text-neutral-500 px-1 py-1.5 transition">暂未开源</span>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </div>
+</MainGridLayout>

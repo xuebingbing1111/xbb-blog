@@ -4,6 +4,7 @@ published: 2026-12-14
 description: 复盘金融 KYC 智能开户与合规审核系统：LangGraph 父图与子图、Send 并行、两级人工中断审批、检查点恢复，以及双存储对账的设计。
 tags: [LangGraph, Agent, FastAPI, Vue, MySQL]
 category: 项目复盘
+image: /images/covers/kyc-langgraph.jpg
 ---
 
 这是一个金融合规方向的教学实训项目：客户提交开户申请和资料，系统完成身份核验、名单筛查、画像异常检测和风险评分，中高风险申请进入人工审批，通过后模拟开户并归档。

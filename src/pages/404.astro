@@ -1,0 +1,39 @@
+---
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import ImageWrapper from "../components/misc/ImageWrapper.astro";
+import { url } from "../utils/url-utils";
+---
+<MainGridLayout title="页面不存在" description="你访问的页面不存在">
+    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+        <div class="card-base z-10 relative w-full px-6 py-10 md:py-14">
+            <div class="max-w-3xl mx-auto flex flex-col md:flex-row items-center gap-8">
+                <div class="w-56 md:w-72 shrink-0 -rotate-2 onload-animation">
+                    <ImageWrapper src="assets/images/404.jpg" alt="迷路的蓝发少女" class="rounded-2xl card-shadow" />
+                </div>
+                <div class="text-center md:text-left onload-animation">
+                    <div class="text-7xl font-bold text-[var(--primary)] transition">404</div>
+                    <div class="h-1 w-10 bg-[var(--primary)] rounded-full my-4 md:mx-0 mx-auto transition"></div>
+                    <div class="text-xl font-bold text-neutral-900 dark:text-neutral-100 transition">这个页面走丢了</div>
+                    <div class="text-neutral-500 dark:text-neutral-400 mt-2 transition">
+                        可能是链接写错了，也可能这篇文章已经被我移动或删除了。
+                    </div>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-3 mt-6">
+                        <a href={url('/')} class="btn-regular rounded-lg px-4 py-2 font-bold active:scale-95">
+                            <span class="flex items-center gap-1">
+                                <Icon name="material-symbols:home-outline-rounded" class="text-[1.2rem]"></Icon>
+                                回到首页
+                            </span>
+                        </a>
+                        <a href={url('/archive/')} class="btn-plain scale-animation rounded-lg px-4 py-2 font-bold">
+                            <span class="flex items-center gap-1">
+                                <Icon name="material-symbols:archive-outline-rounded" class="text-[1.2rem]"></Icon>
+                                翻翻归档
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</MainGridLayout>

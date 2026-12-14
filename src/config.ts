@@ -42,7 +42,17 @@ export const siteConfig: SiteConfig = {
 		enable: true, // Display the table of contents on the right side of the post
 		depth: 2, // Maximum heading depth to show in the table, from 1 to 3
 	},
-	favicon: [], // 留空则使用 public/favicon 下的默认图标
+	// 站点图标：由头像生成，存放在 public/favicon 下。换头像后重新生成这些文件并保持文件名不同，浏览器才不会继续显示旧图标
+	favicon: [
+		{ src: "/favicon/favicon-light-32-v2.png", theme: "light", sizes: "32x32" },
+		{ src: "/favicon/favicon-light-128-v2.png", theme: "light", sizes: "128x128" },
+		{ src: "/favicon/favicon-light-180-v2.png", theme: "light", sizes: "180x180" },
+		{ src: "/favicon/favicon-light-192-v2.png", theme: "light", sizes: "192x192" },
+		{ src: "/favicon/favicon-dark-32-v2.png", theme: "dark", sizes: "32x32" },
+		{ src: "/favicon/favicon-dark-128-v2.png", theme: "dark", sizes: "128x128" },
+		{ src: "/favicon/favicon-dark-180-v2.png", theme: "dark", sizes: "180x180" },
+		{ src: "/favicon/favicon-dark-192-v2.png", theme: "dark", sizes: "192x192" },
+	],
 
 	// 评论：部署到服务器、启动 Waline 容器后，把 serverURL 改成评论服务地址即可启用
 	comments: {
@@ -67,22 +77,36 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.Home,
 		LinkPreset.Archive,
 		{
+			name: "项目",
+			url: "/projects/",
+		},
+		{
+			// 「开源项目」下拉菜单：主链接指向 GitHub 主页，children 是下拉里的每个仓库
+			name: "开源项目",
+			url: "https://github.com/xuebingbing1111?tab=repositories",
+			external: true,
+			children: [
+				{ name: "xbb-blog", desc: "本博客：Astro + Fuwari", url: "https://github.com/xuebingbing1111/xbb-blog" },
+				{ name: "ai-personalized-learning-tutor", desc: "LLM 个性化学习规划与辅导系统", url: "https://github.com/xuebingbing1111/ai-personalized-learning-tutor" },
+				{ name: "KYC_project", desc: "金融 KYC 意向与适当性管理系统", url: "https://github.com/xuebingbing1111/KYC_project" },
+				{ name: "HIS_drug_project", desc: "医院药品管理系统", url: "https://github.com/xuebingbing1111/HIS_drug_project" },
+				{ name: "DevToolbox-AI", desc: "开发者在线工具箱", url: "https://github.com/xuebingbing1111/DevToolbox-AI" },
+				{ name: "code-review-agent", desc: "代码审查 Agent", url: "https://github.com/xuebingbing1111/code-review-agent" },
+			],
+		},
+		{
 			name: "友链",
 			url: "/friends/",
 		},
 		LinkPreset.About,
-		{
-			name: "GitHub",
-			url: "https://github.com/xuebingbing1111",
-			external: true,
-		},
 	],
 };
 
 // 左侧头像卡片
 export const profileConfig: ProfileConfig = {
-	avatar: "assets/images/avatar.png",
+	avatar: "assets/images/avatar-v2.png",
 	name: "冰淇淋",
+	status: "学生 · 河南 郑州", // 昵称下方的一行小字
 	bio: "Python / AI 应用开发 · LLM / Agent / RAG 学习中",
 	links: [
 		{
