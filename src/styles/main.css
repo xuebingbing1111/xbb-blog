@@ -17,10 +17,6 @@
         @apply text-white/90 hover:text-white dark:text-white/90 dark:hover:text-white;
         text-shadow: 0 0 4px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.65);
     }
-    .nav-on-banner .btn-plain .text-black\/\[0.2\],
-    .nav-on-banner .btn-plain .dark\:text-white\/\[0.2\] {
-        color: rgba(255,255,255,0.6);
-    }
     .nav-on-banner .nav-on-banner-title {
         @apply text-white;
         text-shadow: 0 0 4px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.65);
