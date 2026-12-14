@@ -4,6 +4,9 @@ name: Deploy
 # 1. 在 GitHub 的服务器上构建网站
 # 2. 把构建结果（dist 目录）发布到 deploy 分支
 # 自己的服务器每分钟检查一次 deploy 分支，有更新就自动同步到网站目录
+#
+# 这个工作流只使用 Git 和包管理器自带的命令，不依赖任何第三方 Action
+
 on:
   push:
     branches: [main]
@@ -17,27 +20,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 检出代码
-        uses: actions/checkout@v4
+        run: |
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin main
+          git checkout -q FETCH_HEAD
 
-      - name: 安装 pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: 安装 Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: 安装依赖
-        run: pnpm install --frozen-lockfile
-
-      - name: 构建网站
-        run: pnpm build
+      - name: 安装依赖并构建网站
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm build
 
       - name: 发布到 deploy 分支
-        uses: peaceiris/action-gh-pages@v4
-        with:
-          github_token: ${{ github.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          publish_branch: deploy
-          force_orphan: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          git init -q -b deploy
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "deploy ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:deploy
