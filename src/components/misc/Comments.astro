@@ -1,0 +1,79 @@
+---
+import { Icon } from "astro-icon/components";
+import { siteConfig } from "src/config";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+
+// 评论组件（Waline）。在 src/config.ts 里填写 comments.serverURL 后自动启用。
+const enabled = siteConfig.comments.enable && siteConfig.comments.serverURL.trim() !== "";
+const serverURL = siteConfig.comments.serverURL.trim().replace(/\/+$/, "");
+const path = Astro.url.pathname;
+---
+
+{enabled && (
+    <div id="comment-wrapper" class="card-base onload-animation rounded-2xl p-4 md:p-6 mb-4 mt-4">
+        <div class="flex items-center gap-2 font-bold text-lg mb-4 text-black/75 dark:text-white/75">
+            <Icon name="material-symbols:chat-outline-rounded" class="text-[1.5rem] text-[var(--primary)]" />
+            <span data-pagefind-ignore>{i18n(I18nKey.comments)}</span>
+        </div>
+        <div id="waline" data-path={path}></div>
+        <script is:inline define:vars={{ serverURL, path }}>
+            (function () {
+                function initWaline() {
+                    var el = document.getElementById("waline");
+                    if (!el || el.dataset.inited === path) return;
+                    if (!window.Waline) {
+                        loadWaline();
+                        return;
+                    }
+                    el.dataset.inited = path;
+                    window.Waline.init({
+                        el: "#waline",
+                        serverURL: serverURL,
+                        path: path,
+                        lang: "zh-CN",
+                        dark: "html.dark",
+                        requiredMeta: ["nick", "mail"],
+                        search: false,
+                        pageview: true,
+                    });
+                }
+
+                // 首次访问时按需加载 Waline 的样式和脚本，避免拖慢首页
+                function loadWaline() {
+                    if (!document.getElementById("waline-css")) {
+                        var css = document.createElement("link");
+                        css.id = "waline-css";
+                        css.rel = "stylesheet";
+                        css.href = "https://unpkg.com/@waline/client@v3/waline.css";
+                        document.head.appendChild(css);
+                    }
+                    var js = document.getElementById("waline-js");
+                    if (!js) {
+                        js = document.createElement("script");
+                        js.id = "waline-js";
+                        js.src = "https://unpkg.com/@waline/client@v3";
+                        document.body.appendChild(js);
+                        js.onload = initWaline;
+                    } else if (window.Waline) {
+                        initWaline();
+                    }
+                }
+
+                // 站点用 Swup 做无刷新跳转，每次进入新页面都要重新初始化评论区
+                function bindSwup() {
+                    if (window.swup && window.swup.hooks) {
+                        window.swup.hooks.on("page:view", initWaline);
+                    } else {
+                        document.addEventListener("swup:enable", function () {
+                            window.swup.hooks.on("page:view", initWaline);
+                        });
+                    }
+                }
+
+                bindSwup();
+                initWaline();
+            })();
+        </script>
+    </div>
+)}
