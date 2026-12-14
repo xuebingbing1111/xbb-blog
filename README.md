@@ -379,24 +379,49 @@ analytics: { enable: false, src: "", websiteId: "" },   // 访问统计（Umami�
 | 访问统计 | `src/config.ts` → `siteConfig.analytics` |
 | 404 页面文案 | `src/pages/404.astro` |
 
-## 发布到 GitHub
+## 发布到 GitHub（同时自动部署）
 
 本地修改完成后，在项目文件夹打开终端：
 
 ```bash
 git add -A                                  # 把所有改动加入暂存区
 git commit -m "说明这次改了什么"              # 提交
-git push origin main                        # 推送到 GitHub
+git push origin main                        # 推送到 GitHub，并自动触发服务器更新
 ```
 
 仓库地址：https://github.com/xuebingbing1111/xbb-blog
 
+推送后不需要再做别的操作，网站会在几分钟内自动更新，详见「部署到服务器」。
+
 ## 部署到服务器
 
-服务器上只需要 Nginx 托管静态文件。步骤：
+网站托管在阿里云轻量服务器（`8.148.12.93`）上，由 Nginx 提供访问。整个更新流程是自动的：
 
-1. 本地执行 `pnpm build`，生成 `dist/` 目录。
-2. 把 `dist/` 里的全部内容上传到服务器的站点目录（例如 `/var/www/blog/`）。
-3. Nginx 配置中把 `root` 指向该目录即可。
+```
+本地写文章 → git push 到 GitHub 的 main 分支
+          → GitHub 自动构建网站，结果发布到 deploy 分支
+          → 服务器每分钟检查 deploy 分支，有更新就同步到网站目录
+```
 
-后续每次更新文章，重复以上三步即可。
+推送后大约 2～4 分钟，访客就能看到新内容。推送后可以在仓库页面的「Actions」标签页查看构建进度。
+
+服务器上的相关文件：
+
+| 位置 | 作用 |
+| --- | --- |
+| `/var/www/blog/` | 网站文件（Nginx 直接读取的目录），不要手动修改，会被自动同步覆盖 |
+| `/opt/blog-deploy/` | GitHub 仓库 `deploy` 分支的本地副本 |
+| `/usr/local/bin/blog-deploy.sh` | 同步脚本：拉取 `deploy` 分支，复制到网站目录 |
+| `/etc/systemd/system/blog-deploy.timer` | 定时器，每分钟运行一次同步脚本 |
+| `/etc/nginx/conf.d/blog.conf` | 本站的 Nginx 配置（端口、404、缓存策略） |
+
+服务器上常用的命令：
+
+```bash
+systemctl status blog-deploy.timer     # 查看定时器是否在运行
+systemctl start blog-deploy.service    # 立即手动同步一次
+journalctl -t blog-deploy -n 20        # 查看最近的同步日志
+nginx -t && systemctl reload nginx     # 修改 Nginx 配置后检查并重新加载
+```
+
+域名备案通过后的工作：把域名解析到服务器 IP，在 `blog.conf` 中配置 HTTPS 证书，再启用评论（Waline）和访问统计（Umami），这两个服务会用 Docker 部署。

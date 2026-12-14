@@ -1,0 +1,43 @@
+name: Deploy
+
+# 每次把代码推送到 main 分支（或者手动点击运行）时：
+# 1. 在 GitHub 的服务器上构建网站
+# 2. 把构建结果（dist 目录）发布到 deploy 分支
+# 自己的服务器每分钟检查一次 deploy 分支，有更新就自动同步到网站目录
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 构建网站
+        run: pnpm build
+
+      - name: 发布到 deploy 分支
+        uses: peaceiris/action-gh-pages@v4
+        with:
+          github_token: ${{ github.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: deploy
+          force_orphan: true
