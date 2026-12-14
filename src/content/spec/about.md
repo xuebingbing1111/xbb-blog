@@ -48,7 +48,6 @@
 ::github{repo="xuebingbing1111/ai-personalized-learning-tutor"}
 ::github{repo="xuebingbing1111/KYC_project"}
 ::github{repo="xuebingbing1111/HIS_drug_project"}
-::github{repo="xuebingbing1111/DevToolbox-AI"}
 
 本博客自己的源码在 [xbb-blog](https://github.com/xuebingbing1111/xbb-blog)，也欢迎参考。
 

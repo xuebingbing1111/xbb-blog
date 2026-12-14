@@ -89,7 +89,6 @@ export const navBarConfig: NavBarConfig = {
 				{ name: "ai-personalized-learning-tutor", desc: "AI 个性化学习规划与辅导系统", url: "https://github.com/xuebingbing1111/ai-personalized-learning-tutor" },
 				{ name: "KYC_project", desc: "金融 KYC 智能开户与合规审核系统", url: "https://github.com/xuebingbing1111/KYC_project" },
 				{ name: "HIS_drug_project", desc: "医院药品管理系统", url: "https://github.com/xuebingbing1111/HIS_drug_project" },
-				{ name: "DevToolbox-AI", desc: "开发者在线工具箱", url: "https://github.com/xuebingbing1111/DevToolbox-AI" },
 			],
 		},
 		{
