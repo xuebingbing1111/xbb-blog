@@ -1,0 +1,35 @@
+---
+import I18nKey from "../../i18n/i18nKey";
+import { i18n } from "../../i18n/translation";
+import { getSortedPosts } from "../../utils/content-utils";
+import { formatDateToYYYYMMDD } from "../../utils/date-utils";
+import { getPostUrlBySlug } from "../../utils/url-utils";
+import WidgetLayout from "./WidgetLayout.astro";
+
+// 侧边栏「最新文章」：按发布时间倒序取前 5 篇
+const RECENT_COUNT = 5;
+const recentPosts = (await getSortedPosts()).slice(0, RECENT_COUNT);
+
+interface Props {
+	class?: string;
+	style?: string;
+}
+const className = Astro.props.class;
+const style = Astro.props.style;
+---
+<WidgetLayout name={i18n(I18nKey.recentPosts)} id="recent-posts" class={className} style={style}>
+    <div class="flex flex-col gap-1">
+        {recentPosts.map((post) => (
+            <a href={getPostUrlBySlug(post.slug)}
+               class="group flex flex-col gap-0.5 px-2 py-1.5 rounded-lg transition-all
+                      hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] active:scale-[0.98]">
+                <div class="text-sm text-neutral-500 dark:text-neutral-400 transition">
+                    {formatDateToYYYYMMDD(post.data.published)}
+                </div>
+                <div class="text-neutral-700 dark:text-neutral-300 group-hover:text-[var(--primary)] transition line-clamp-2">
+                    {post.data.title}
+                </div>
+            </a>
+        ))}
+    </div>
+</WidgetLayout>

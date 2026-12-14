@@ -96,6 +96,13 @@ export const profileConfig: ProfileConfig = {
 			url: "mailto:1726754945@qq.com",
 		},
 		{
+			// 点击微信图标会弹出二维码图片；换二维码只需替换 src/assets/images/wechat-qr.png
+			name: "微信",
+			icon: "fa6-brands:weixin",
+			url: "#wechat",
+			image: "assets/images/wechat-qr.png",
+		},
+		{
 			name: "RSS",
 			icon: "fa6-solid:rss",
 			url: "/rss.xml",

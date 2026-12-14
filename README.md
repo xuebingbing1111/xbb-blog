@@ -42,6 +42,7 @@ draft: false
 | 主题色 | `siteConfig.themeColor.hue`（0-360；可先在网页右上角调色，记下数值再填这里） |
 | 首页横幅 | `siteConfig.banner.slides`（轮播图片数组，图片放在 `src/assets/images/banner/`，建议裁成 3:1）、`siteConfig.banner.interval`（切换间隔，毫秒） |
 | 头像 | `profileConfig.avatar`，建议用正方形图片 |
+| 微信二维码 | 点击微信图标弹出二维码，替换 `src/assets/images/wechat-qr.png` 即可 |
 | 昵称、简介 | `profileConfig.name` / `profileConfig.bio` |
 | 导航栏 | `navBarConfig.links` |
 | 备案号 | `siteConfig.icp` |

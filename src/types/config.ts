@@ -92,6 +92,8 @@ export type ProfileConfig = {
 		name: string;
 		url: string;
 		icon: string;
+		/** 填写后点击图标会弹出这张图片（例如微信二维码），而不是跳转链接 */
+		image?: string;
 	}[];
 };
 

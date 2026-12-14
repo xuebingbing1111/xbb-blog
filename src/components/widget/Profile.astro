@@ -1,10 +1,19 @@
 ---
 import { Icon } from "astro-icon/components";
 import { profileConfig } from "../../config";
+import { getCategoryList, getSortedPosts, getTagList } from "../../utils/content-utils";
+import { formatDateToYYYYMMDD } from "../../utils/date-utils";
 import { url } from "../../utils/url-utils";
 import ImageWrapper from "../misc/ImageWrapper.astro";
 
 const config = profileConfig;
+
+// 头像卡片下方的统计数字：文章 / 分类 / 标签
+const stats = [
+	{ label: "文章", value: (await getSortedPosts()).length },
+	{ label: "分类", value: (await getCategoryList()).length },
+	{ label: "标签", value: (await getTagList()).length },
+];
 ---
 <div class="card-base p-3">
     <a aria-label="Go to About Page" href={url('/about/')}
@@ -22,18 +31,66 @@ const config = profileConfig;
         <div class="font-bold text-xl text-center mb-1 dark:text-neutral-50 transition">{config.name}</div>
         <div class="h-1 w-5 bg-[var(--primary)] mx-auto rounded-full mb-2 transition"></div>
         <div class="text-center text-neutral-400 mb-2.5 transition">{config.bio}</div>
-        <div class="flex flex-wrap gap-2 justify-center mb-1">
-            {config.links.length > 1 && config.links.map(item =>
-                    <a rel="me" aria-label={item.name} href={item.url} target="_blank" class="btn-regular rounded-lg h-10 w-10 active:scale-90">
-                        <Icon name={item.icon} class="text-[1.5rem]"></Icon>
-                    </a>
+
+        <!-- 统计 -->
+        <div class="flex justify-center divide-x divide-[var(--line-divider)] mb-3">
+            {stats.map(s =>
+                <div class="flex-1 px-3 text-center">
+                    <div class="font-bold text-2xl text-neutral-900 dark:text-neutral-100 transition">{s.value}</div>
+                    <div class="text-sm text-neutral-500 dark:text-neutral-400 transition">{s.label}</div>
+                </div>
             )}
-            {config.links.length == 1 && <a rel="me" aria-label={config.links[0].name} href={config.links[0].url} target="_blank"
-                                            class="btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95">
-                <Icon name={config.links[0].icon} class="text-[1.5rem]"></Icon>
-                {config.links[0].name}
-            </a>}
+        </div>
+
+        <!-- 社交链接：带 image 的点击弹出二维码，其余为跳转链接 -->
+        <div class="relative flex flex-wrap gap-2 justify-center mb-1">
+            {config.links.map(item => item.image ? (
+                <>
+                    <button type="button" data-qr-button aria-label={item.name} title={item.name}
+                            class="btn-regular rounded-lg h-10 w-10 active:scale-90">
+                        <Icon name={item.icon} class="text-[1.5rem]"></Icon>
+                    </button>
+                    <div data-qr-popover hidden
+                         class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 z-50 p-3 card-shadow rounded-2xl bg-[var(--card-bg)] transition">
+                        <ImageWrapper src={item.image} alt={`${item.name}二维码`} class="w-44 h-44 rounded-lg"></ImageWrapper>
+                        <div class="text-center text-sm text-neutral-500 dark:text-neutral-400 mt-2">扫一扫，加我微信</div>
+                        <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 rotate-45 bg-[var(--card-bg)]"></div>
+                    </div>
+                </>
+            ) : (
+                <a rel="me" aria-label={item.name} href={item.url} target="_blank" class="btn-regular rounded-lg h-10 w-10 active:scale-90">
+                    <Icon name={item.icon} class="text-[1.5rem]"></Icon>
+                </a>
+            ))}
         </div>
     </div>
 </div>
 
+<script>
+// 点击微信图标弹出 / 收起二维码；点击别处自动收起
+function closeAllPopovers(except?: Element) {
+    document.querySelectorAll("[data-qr-popover]").forEach(p => {
+        if (p !== except) p.setAttribute("hidden", "");
+    });
+}
+
+document.addEventListener("click", (e) => {
+    const target = e.target as Element | null;
+    const btn = target?.closest("[data-qr-button]") as HTMLElement | null;
+    if (btn) {
+        const popover = btn.nextElementSibling;
+        if (popover?.hasAttribute("hidden")) {
+            closeAllPopovers(popover);
+            popover.removeAttribute("hidden");
+        } else {
+            popover?.setAttribute("hidden", "");
+        }
+        return;
+    }
+    if (!target?.closest("[data-qr-popover]")) closeAllPopovers();
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAllPopovers();
+});
+</script>
