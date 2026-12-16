@@ -45,6 +45,7 @@ xbb博客/
 │       └── Footer.astro           ← 页脚（版权、备案号）
 ├── public/
 │   ├── favicon/              ← 浏览器标签页上的小图标
+│   ├── files/resume.pdf      ← 个人简历 PDF（左侧卡片「个人简历」图标点击后打开）
 │   └── images/covers/        ← 文章封面图
 ├── dist/                     ← 构建产物（运行 pnpm build 后生成，不用手改）
 ├── astro.config.mjs          ← 域名等构建配置
@@ -243,8 +244,8 @@ navBarConfig: {
 profileConfig: {
     avatar: "assets/images/avatar-v2.png",   // 头像图片，相对 src/ 目录
     name: "冰淇淋",                          // 昵称
-    status: "学生 · 河南 郑州",               // 昵称下方的一行小字，不需要就删掉这一行
-    bio: "Python / AI 应用开发 · LLM / Agent / RAG 学习中",   // 简介
+    status: "大模型应用开发工程师 · 河南 郑州",               // 昵称下方的一行小字，不需要就删掉这一行
+    bio: "Python / AI 应用开发 · LLM / Agent / RAG",   // 简介
     links: [ ... ],   // 下方的图标按钮
 },
 ```
@@ -294,9 +295,10 @@ analytics: { enable: false, src: "", websiteId: "" },   // 访问统计（Umami�
 | 内容 | 修改位置 |
 | --- | --- |
 | 开头自我介绍 | 第一段文字 |
-| 基本信息 | 「## 基本信息」下的列表，可增删条目 |
-| 技术栈 | 「## 我在学什么」下的提示块 |
-| 学习时间线 | 「## 学习时间线」下的列表，每条格式 `- **时间**：事件` |
+| 基本信息（含求职意向、到岗时间、简历链接） | 「## 基本信息」下的列表，可增删条目 |
+| 专业技术栈 | 「## 专业技能」下的提示块 |
+| 工作经历 | 「## 工作经历」下的公司和职责描述 |
+| 项目时间线 | 「## 项目时间线」下的列表，每条格式 `- **时间**：事件` |
 | 项目概要 | 「## 我做过什么」下的列表 |
 | 开源项目 | 「## 开源项目」下的 `::github{repo="..."}` 卡片，一行一个 |
 | 博客说明、联系方式 | 文末 |
@@ -368,6 +370,9 @@ analytics: { enable: false, src: "", websiteId: "" },   // 访问统计（Umami�
 | 简介 | `src/config.ts` → `profileConfig.bio` |
 | 邮箱 | `src/config.ts` → `profileConfig.links` 中 Email 一项的 `url` |
 | 微信二维码 | `src/assets/images/wechat-qr.png` |
+| 个人简历 PDF | 替换 `public/files/resume.pdf`（左侧卡片「个人简历」图标和关于页里的下载链接都会指向它） |
+| 求职意向、到岗时间 | `src/content/spec/about.md` 的「## 基本信息」一节 |
+| 工作经历 | `src/content/spec/about.md` 的「## 工作经历」一节 |
 | 关于页内容、时间线、开源项目卡片 | `src/content/spec/about.md` |
 | 友链 | `src/content/spec/friends.md` |
 | 项目展示页 | `src/data/projects.ts` |

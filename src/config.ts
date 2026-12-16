@@ -103,8 +103,8 @@ export const navBarConfig: NavBarConfig = {
 export const profileConfig: ProfileConfig = {
 	avatar: "assets/images/avatar-v2.png",
 	name: "冰淇淋",
-	status: "学生 · 河南 郑州", // 昵称下方的一行小字
-	bio: "Python / AI 应用开发 · LLM / Agent / RAG 学习中",
+	status: "大模型应用开发工程师 · 河南 郑州", // 昵称下方的一行小字
+	bio: "Python / AI 应用开发 · LLM / Agent / RAG",
 	links: [
 		{
 			name: "GitHub",
@@ -122,6 +122,12 @@ export const profileConfig: ProfileConfig = {
 			icon: "fa6-brands:weixin",
 			url: "#wechat",
 			image: "assets/images/wechat-qr.png",
+		},
+		{
+			// 个人简历：替换 public/files/resume.pdf 即可更新，下载的是最新版本
+			name: "个人简历",
+			icon: "fa6-solid:file-pdf",
+			url: "/files/resume.pdf",
 		},
 		{
 			name: "RSS",
