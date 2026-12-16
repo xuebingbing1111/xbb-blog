@@ -4,7 +4,6 @@ published: 2026-12-11
 description: 复盘医院药品管理系统：批次库存、FEFO 近效期出库、六类库存预警、采购订单状态机，以及 JWT + RBAC 的权限设计。项目已开源。
 tags: [FastAPI, Vue, MySQL, SQLAlchemy, 业务设计]
 category: 项目复盘
-image: /images/covers/his-drug-system.jpg
 ---
 
 这是我做过的最"传统"的一个前后端项目，没有大模型，全是业务逻辑。但正因为如此，它让我第一次认真思考**数据库表应该怎么设计**。代码已开源在 [HIS_drug_project](https://github.com/xuebingbing1111/HIS_drug_project)。

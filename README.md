@@ -45,8 +45,7 @@ xbb博客/
 │       └── Footer.astro           ← 页脚（版权、备案号）
 ├── public/
 │   ├── favicon/              ← 浏览器标签页上的小图标
-│   ├── files/resume.pdf      ← 个人简历 PDF（关于页「联系我」里的下载链接指向它）
-│   └── images/covers/        ← 文章封面图
+│   └── files/resume.pdf      ← 个人简历 PDF（关于页「联系我」里的下载链接指向它）
 ├── dist/                     ← 构建产物（运行 pnpm build 后生成，不用手改）
 ├── astro.config.mjs          ← 域名等构建配置
 └── package.json
@@ -88,7 +87,6 @@ pnpm build          # 生成静态文件到 dist/
 title: 文章标题
 published: 2026-12-20
 description: 一句话摘要，会显示在首页的文章卡片上
-image: /images/covers/my-new-post.jpg
 tags: [随笔, 博客]
 category: 随笔
 draft: false
@@ -105,7 +103,7 @@ draft: false
 | `published` | 是 | 发布日期，格式 `年-月-日`。首页按这个日期从新到旧排序 |
 | `updated` | 否 | 最近修改日期，填写后文章页会显示 |
 | `description` | 建议 | 摘要，显示在首页卡片；不写则自动截取正文开头 |
-| `image` | 否 | 封面图，不写则首页卡片不显示封面 |
+| `image` | 否 | 封面图（目前站内文章都不放封面，填了才会显示） |
 | `tags` | 否 | 标签数组，用方括号包住，逗号分隔 |
 | `category` | 否 | 分类，首页左侧「分类」会自动汇总 |
 | `draft` | 否 | `true` 表示草稿，不会显示在网站上；默认 `false` |
@@ -151,21 +149,17 @@ print("代码块")
 ::github{repo="xuebingbing1111/KYC_project"}
 ```
 
-### 第 4 步：加封面图（可选）
+### 第 4 步：预览
 
-1. 准备一张 16:9 的图片（推荐 1280×720 像素，JPG 格式）。
-2. 把图片放到 `public/images/covers/` 下，文件名与文章文件名保持一致，例如 `my-new-post.jpg`。
-3. 在文章的 frontmatter 里写 `image: /images/covers/my-new-post.jpg`。
+目前站内文章都不放封面图，写正文就完成了。保存文件后打开 http://localhost:4321，首页顶部会出现新文章。左侧头像卡片的「文章」数量和「最新文章」会自动更新，不需要另外设置。
 
-### 第 5 步：预览
-
-保存文件后打开 http://localhost:4321，首页顶部会出现新文章。左侧头像卡片的「文章」数量和「最新文章」会自动更新，不需要另外设置。
+（如果以后某篇文章想加封面，把图片放到 `public/images/covers/` 下，再在 frontmatter 里写 `image: /images/covers/文件名.jpg` 即可，图片建议 16:9。）
 
 ### 修改或删除文章
 
 - 修改：直接改对应的 `.md` 文件。
 - 暂时下线：把 `draft` 改为 `true`。
-- 彻底删除：删除 `.md` 文件（封面图可以保留，不影响）。
+- 彻底删除：删除 `.md` 文件。
 - 改了内容想让首页显示更新日期：在 frontmatter 里加一行 `updated: 2026-12-21`。
 
 ## 修改站点信息（config.ts）
@@ -351,7 +345,6 @@ analytics: { enable: false, src: "", websiteId: "" },   // 访问统计（Umami�
 | 微信二维码 | `src/assets/images/wechat-qr.png` | 正方形，560×560 左右 | 直接覆盖同名文件即可 |
 | 404 页插图 | `src/assets/images/404.jpg` | 正方形 | 直接覆盖同名文件 |
 | 首页横幅 | `src/assets/images/banner/slide-N.jpg` | 3:1，1920×640 | 详见「首页轮播横幅」一节 |
-| 文章封面 | `public/images/covers/文章文件名.jpg` | 16:9，1280×720 | 详见「写新文章」第 4 步 |
 | 浏览器标签图标 | `public/favicon/` 下 8 个文件 | 由头像裁成 32/128/180/192 像素 | 一般不用改 |
 
 ## 常用修改速查表
@@ -376,7 +369,6 @@ analytics: { enable: false, src: "", websiteId: "" },   // 访问统计（Umami�
 | 关于页内容、时间线、开源项目卡片 | `src/content/spec/about.md` |
 | 友链 | `src/content/spec/friends.md` |
 | 项目展示页 | `src/data/projects.ts` |
-| 文章封面图 | `public/images/covers/`，并在文章的 `image` 字段填写路径 |
 | 页脚版权年份 | `src/components/Footer.astro` |
 | 备案号 | `src/config.ts` → `siteConfig.icp` |
 | 域名 | `astro.config.mjs` → `site`，以及 `friends.md` 里的友链格式 |

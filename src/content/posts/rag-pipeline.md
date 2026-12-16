@@ -4,7 +4,6 @@ published: 2026-12-14
 description: 以 RagMiniDemo 企业知识库问答项目为例，梳理 RAG 的完整流程：离线建库、向量 + BM25 混合检索、RRF 融合、CrossEncoder 重排、拒答策略和检索评估。
 tags: [RAG, LangChain, Chroma, 检索评估]
 category: 技术笔记
-image: /images/covers/rag-pipeline.jpg
 ---
 
 RAG（检索增强生成）是大模型应用里最常见的形态之一。这篇文章以我做的一个企业知识库问答项目为例，把完整链路梳理一遍。

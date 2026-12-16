@@ -4,7 +4,6 @@ published: 2026-12-12
 description: 复盘 data-analyst-agent 项目：分阶段、自主、混合、任务驱动、工具驱动五种 Agent 循环的实现与区别，以及 WebSocket 时序、子进程执行代码等工程细节。
 tags: [Agent, FastAPI, React, WebSocket, 数据分析]
 category: 项目复盘
-image: /images/covers/data-analyst-agent.jpg
 ---
 
 这个项目的需求很直接：上传一份 Excel 或 CSV，输入一句"分析销售趋势并找出异常值"，Agent 自己规划、写代码、执行代码，最后给出带图表的报告。

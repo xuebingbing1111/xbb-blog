@@ -4,7 +4,6 @@ published: 2026-12-13
 description: 复盘 AI 个性化学习规划与辅导系统：从 41 条需求的功能需求文档出发，设计两阶段计划确认、AI 导师工具调用和向量化长期记忆，以及 152 项 pytest 是怎么覆盖验收标准的。
 tags: [LangChain, FastAPI, SQLite, 记忆系统, pytest]
 category: 项目复盘
-image: /images/covers/learning-tutor.jpg
 ---
 
 这是我个人比较满意的一个项目，倒不是因为功能多花哨，而是它是我第一次**先写完需求文档，再动手写代码**的项目。项目代码已经开源在 [ai-personalized-learning-tutor](https://github.com/xuebingbing1111/ai-personalized-learning-tutor)。

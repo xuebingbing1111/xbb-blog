@@ -4,7 +4,6 @@ published: 2026-12-13
 description: 复盘一个 LangChain 长期记忆练习项目：从对话里抽取用户事实存进 Chroma，下次对话按语义召回；重点讲确定性 ID 的 upsert、双层距离阈值和冲突消解的四个动作。
 tags: [LangChain, Chroma, 记忆系统, Embedding]
 category: 技术笔记
-image: /images/covers/agent-memory.jpg
 ---
 
 大模型的上下文窗口是有限的，而且关掉对话就忘光了。要让一个聊天机器人"记得"用户，就得把值得记住的东西存到外部，下次再取回来。这篇文章记录我练习这个思路时搭的一个小项目。
