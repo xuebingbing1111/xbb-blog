@@ -124,12 +124,6 @@ export const profileConfig: ProfileConfig = {
 			image: "assets/images/wechat-qr.png",
 		},
 		{
-			// 个人简历：替换 public/files/resume.pdf 即可更新，下载的是最新版本
-			name: "个人简历",
-			icon: "fa6-solid:file-pdf",
-			url: "/files/resume.pdf",
-		},
-		{
 			name: "RSS",
 			icon: "fa6-solid:rss",
 			url: "/rss.xml",
